@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beam SHOP | ร้านค้าหรูระดับโลก</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Dark Mode Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+
+  <!-- Particle Background -->
+  <div id="particles-js"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">
+        <span class="lux">BEAM</span>SHOP
+      </h1>
+      <nav class="nav">
+        <a href="sell.html" class="nav-link">ลงขายสินค้า</a>
+        <a href="#" class="nav-link">หน้าแรก</a>
+        <a href="#" class="nav-link">สินค้า</a>
+        <a href="admin.html" class="nav-link">จัดการสินค้า</a>
+      </nav>
+      <div class="cart-icon" id="cartBtn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">คอลเลกชันสุดพิเศษ</h1>
+      <p class="hero-subtitle">สัมผัสความหรูหราในทุกชิ้นที่คุณเลือก</p>
+      <button class="cta-btn" id="scrollToProducts">
+        <span>สำรวจเลย</span>
+        <i class="fas fa-arrow-down"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products container" id="products">
+    <!-- สินค้าจะถูกเพิ่มด้วย JS -->
+  </section>
+
+  <!-- Cart Modal -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">×</span>
+      <h2>ตะกร้าสุดหรู</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <strong>รวม: <span id="totalPrice">0</span> บาท</strong>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">ดำเนินการชำระเงิน</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <span class="close" id="closeCheckout">×</span>
+      <h2>กรอกข้อมูลจัดส่ง</h2>
+      <form id="checkoutForm">
+        <input type="text" placeholder="ชื่อ-นามสกุล" required />
+        <input type="tel" placeholder="เบอร์โทรศัพท์" required />
+        <textarea placeholder="ที่อยู่จัดส่ง" required></textarea>
+        <button type="submit" class="checkout-submit">ยืนยันคำสั่งซื้อ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

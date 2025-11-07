@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>จัดการสินค้า - Admin</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container" style="padding: 2rem 0;">
+    <h1 style="color: white; text-align: center; margin-bottom: 2rem;">จัดการสินค้า (Admin)</h1>
+
+    <!-- ฟอร์มเพิ่มสินค้า -->
+    <div class="admin-form" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem;">
+      <h2 style="color: white; margin-bottom: 1rem;">เพิ่มสินค้าใหม่</h2>
+      <input type="text" id="newName" placeholder="ชื่อสินค้า" style="width: 100%; padding: 0.8rem; margin: 0.5rem 0; border-radius: 8px; border: none;" />
+      <input type="number" id="newPrice" placeholder="ราคา (บาท)" style="width: 100%; padding: 0.8rem; margin: 0.5rem 0; border-radius: 8px; border: none;" />
+      <input type="url" id="newImg" placeholder="URL รูปภาพ (เช่น จาก Unsplash)" style="width: 100%; padding: 0.8rem; margin: 0.5rem 0; border-radius: 8px; border: none;" />
+      <button onclick="addProduct()" style="width: 100%; padding: 0.8rem; background: #4CAF50; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+        เพิ่มสินค้า
+      </button>
+    </div>
+
+    <!-- รายการสินค้า -->
+    <div id="adminProducts"></div>
+  </div>
+
+  <script>
+    // โหลดสินค้าจาก LocalStorage
+    let products = JSON.parse(localStorage.getItem('shopProducts')) || [
+      { id: 1, name: "เสื้อยืดคอกลม สีขาว", price: 299, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400" },
+      { id: 2, name: "กางเกงยีนส์ทรงสลิม", price: 899, img: "https://images.unsplash.com/photo-1541099649105-f69e1b837a49?w=400" }
+    ];
+
+    // แสดงสินค้าในหน้าแอดมิน
+    function renderAdminProducts() {
+      const container = document.getElementById('adminProducts');
+      container.innerHTML = '';
+      products.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'product-card';
+        div.style.marginBottom = '1rem';
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" style="height: 100px; object-fit: cover;">
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p style="color: #ffd700;">฿${p.price}</p>
+            <button onclick="deleteProduct(${p.id})" style="background: #e74c3c; padding: 0.5rem 1rem; border: none; color: white; border-radius: 8px; margin-top: 0.5rem;">
+              ลบสินค้า
+            </button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // เพิ่มสินค้า
+    function addProduct() {
+      const name = document.getElementById('newName').value.trim();
+      const price = parseInt(document.getElementById('newPrice').value);
+      const img = document.getElementById('newImg').value.trim();
+
+      if (!name || !price || !img) {
+        alert('กรุณากรอกข้อมูลให้ครบ');
+        return;
+      }
+
+      const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+      products.push({ id: newId, name, price, img });
+      saveAndRefresh();
+      document.getElementById('newName').value = '';
+      document.getElementById('newPrice').value = '';
+      document.getElementById('newImg').value = '';
+    }
+
+    // ลบสินค้า
+    function deleteProduct(id) {
+      if (confirm('ยืนยันการลบสินค้านี้?')) {
+        products = products.filter(p => p.id !== id);
+        saveAndRefresh();
+      }
+    }
+
+    // บันทึก + รีเฟรช
+    function saveAndRefresh() {
+      localStorage.setItem('shopProducts', JSON.stringify(products));
+      renderAdminProducts();
+    }
+
+    // เริ่มต้น
+    renderAdminProducts();
+  </script>
+</body>
+</html>
